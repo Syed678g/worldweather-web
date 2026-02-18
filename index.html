@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Weather - Real-Time Global Forecast</title>
+    <meta name="description"
+        content="Get accurate real-time weather, 7-day forecasts, and hourly updates for any city or country in the world.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "How often is the weather data updated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our weather data is updated in real-time using the OpenWeatherMap API to ensure you have the latest information."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Can I search for weather in any city?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, you can search for weather conditions in any city worldwide using our search bar."
+        }
+      }]
+    }
+    </script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-cloud-sun-rain"></i> World Weather
+        </div>
+        <div class="search-container">
+            <input type="text" id="city-search" placeholder="Search city...">
+            <button id="search-btn"><i class="fa-solid fa-search"></i></button>
+        </div>
+        <div class="controls">
+            <button id="theme-toggle" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+            <button id="unit-toggle" aria-label="Toggle Units">°C / °F</button>
+        </div>
+    </header>
+
+    <!-- Header Ad Placeholder -->
+    <div class="ad-container header-ad">
+        <div class="ad-placeholder">Google AdSense - Header Banner</div>
+    </div>
+
+    <main class="container">
+        <aside class="sidebar-left">
+            <div class="ad-placeholder vertical-ad">AdSidebar</div>
+        </aside>
+
+        <section class="weather-content">
+            <div class="navigation-controls">
+                <button id="prev-btn" class="nav-btn"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                <select id="country-dropdown"></select>
+                <button id="next-btn" class="nav-btn">Next <i class="fa-solid fa-chevron-right"></i></button>
+                <button id="auto-play-btn" class="nav-btn"><i class="fa-solid fa-play"></i> Auto</button>
+            </div>
+
+            <div class="current-weather-card">
+                <div class="location-info">
+                    <h2 id="location-name">Select a Country</h2>
+                    <p id="local-time">--:--</p>
+                </div>
+                <div class="weather-main">
+                    <div class="icon-temp">
+                        <img id="weather-icon" src="" alt="" style="display: none;">
+                        <h1 id="temperature">--°</h1>
+                    </div>
+                </div>
+                <div class="weather-desc">
+                    <p id="condition">--</p>
+                    <p id="feels-like">Feels like --°</p>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-card">
+                    <i class="fa-solid fa-droplet"></i>
+                    <div class="detail-info">
+                        <span>Humidity</span>
+                        <strong id="humidity">--%</strong>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <i class="fa-solid fa-wind"></i>
+                    <div class="detail-info">
+                        <span>Wind</span>
+                        <strong id="wind-speed">-- km/h</strong>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <div class="detail-info">
+                        <span>Pressure</span>
+                        <strong id="pressure">-- hPa</strong>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <i class="fa-solid fa-sun"></i>
+                    <div class="detail-info">
+                        <span>Sunrise/Set</span>
+                        <strong id="sun-times">-- / --</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- In-content Ad Placeholder -->
+            <div class="ad-container content-ad">
+                <div class="ad-placeholder">Google AdSense - In-Content</div>
+            </div>
+
+            <div class="hourly-forecast-section">
+                <h3>Hourly Forecast</h3>
+                <div class="hourly-slider" id="hourly-forecast">
+                    <!-- Hourly items injected here -->
+                </div>
+            </div>
+
+            <div class="daily-forecast-section">
+                <h3>7-Day Forecast</h3>
+                <div class="daily-grid" id="daily-forecast">
+                    <!-- Daily items injected here -->
+                </div>
+            </div>
+        </section>
+
+        <aside class="sidebar-right">
+            <div class="ad-placeholder vertical-ad">AdSidebar</div>
+        </aside>
+    </main>
+
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <h3>How do I change the temperature unit?</h3>
+            <p>You can toggle between Celsius and Fahrenheit using the button in the top right corner.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Is this service free?</h3>
+            <p>Yes, World Weather is completely free to use for checking weather worldwide.</p>
+        </div>
+    </section>
+
+    <!-- Footer Ad Placeholder -->
+    <div class="ad-container footer-ad">
+        <div class="ad-placeholder">Google AdSense - Footer Banner</div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 World Weather. All rights reserved.</p>
+    </footer>
+
+    <script src="js/countries.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
